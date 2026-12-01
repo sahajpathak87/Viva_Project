@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold and Silver Live Prices (USD and NPR)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Gold &amp; Silver Live</h1>
+      <p>International spot prices, converted to Nepali rupees per tola.</p>
+    </div>
+    <div class="status">
+      <span id="dot" class="dot" aria-hidden="true"></span>
+      <span id="status-text">Loading prices...</span>
+      <button type="button" id="refresh">Refresh now</button>
+    </div>
+  </header>
+
+  <main>
+    <article class="metal gold" id="card-XAU" aria-labelledby="h-XAU">
+      <h2 id="h-XAU">Gold</h2>
+      <p class="big" id="usd-XAU">--</p>
+      <p class="sub">USD per troy ounce <span class="chg" id="chg-XAU"></span></p>
+      <dl>
+        <div><dt>USD per gram</dt><dd id="gram-XAU">--</dd></div>
+        <div><dt>NPR per tola</dt><dd id="tola-XAU">--</dd></div>
+        <div><dt>NPR per 10 grams</dt><dd id="ten-XAU">--</dd></div>
+      </dl>
+      <canvas id="spark-XAU" height="90" role="img" aria-label="Gold price since this page was opened"></canvas>
+    </article>
+
+    <article class="metal silver" id="card-XAG" aria-labelledby="h-XAG">
+      <h2 id="h-XAG">Silver</h2>
+      <p class="big" id="usd-XAG">--</p>
+      <p class="sub">USD per troy ounce <span class="chg" id="chg-XAG"></span></p>
+      <dl>
+        <div><dt>USD per gram</dt><dd id="gram-XAG">--</dd></div>
+        <div><dt>NPR per tola</dt><dd id="tola-XAG">--</dd></div>
+        <div><dt>NPR per 10 grams</dt><dd id="ten-XAG">--</dd></div>
+      </dl>
+      <canvas id="spark-XAG" height="90" role="img" aria-label="Silver price since this page was opened"></canvas>
+    </article>
+
+    <section class="info">
+      <div>
+        <h2>Gold to silver ratio</h2>
+        <p class="ratio" id="ratio">--</p>
+        <p class="muted">Ounces of silver needed to buy one ounce of gold.</p>
+      </div>
+      <div>
+        <label for="fx">USD to NPR rate
+          <input type="number" id="fx" step="any" min="1" value="135">
+        </label>
+        <p class="muted" id="fx-note">Edit this if the automatic rate is wrong.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Prices are international spot prices from gold-api.com and refresh every 60 seconds. Rates in Nepal's market (set by FENEGOSIDA) include duties and local margins, so they will differ. For information only, not financial advice.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
